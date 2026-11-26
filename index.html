@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Archive: Browse, Search &amp; Compare</title>
+  <script>
+    // set theme before first paint to avoid a flash
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle light or dark theme"></button>
+    <h1>Hero Archive</h1>
+    <p>&gt; Explore heroes and villains from across the universe: sort, search and compare.</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="search-main">Search
+        <input type="search" id="search" placeholder="Search heroes…" title="Operators: &quot;iron man&quot; exact phrase, -term exclude, ~term fuzzy, height&gt;180 weight&lt;=90 strength=100 speed!=50 (numbers: intelligence, strength, speed, durability, power, combat, height in cm, weight in kg)" autocomplete="off">
+      </label>
+      <div class="controls-right">
+      <label>Search in
+        <select id="search-field">
+          <option value="name" selected>Name</option>
+          <option value="fullName">Full name</option>
+          <option value="race">Race</option>
+          <option value="gender">Gender</option>
+          <option value="placeOfBirth">Place of birth</option>
+          <option value="alignment">Alignment</option>
+          <option value="all">Any text field</option>
+        </select>
+      </label>
+      <label>Rows per page
+        <select id="page-size">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+      <details class="cols">
+        <summary>Columns</summary>
+        <div id="col-list"></div>
+      </details>
+      </div>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+
+    <div class="table-wrap">
+      <table id="heroes">
+        <thead><tr id="head-row"></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Pagination">
+      <button id="prev" type="button">‹ Prev</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Next ›</button>
+    </nav>
+  </main>
+
+  <dialog id="detail">
+    <button id="detail-close" type="button" class="close" aria-label="Close">✕</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
